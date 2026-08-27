@@ -1,0 +1,7 @@
+import { User } from '../entities/user.entity';
+
+export abstract class AbstractUserRepository {
+  abstract verifyUserByEmail(email: string): Promise<void>;
+  abstract create(user: User): Promise<User>;
+  abstract getByEmail(email: string): Promise<User>;
+}
