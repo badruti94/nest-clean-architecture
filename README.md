@@ -21,16 +21,155 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+## 📖 Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This project is a robust backend system structured around **Clean Architecture**. It emphasizes a clear separation of concerns, ensuring the core business logic remains independent of external frameworks, databases, and UI delivery mechanisms.
+
+### Key Features:
+- **Clean Architecture:** Decoupled layers (Domain, Application, Infrastructure, Interface).
+- **Robust Authentication & Security:** JWT-based authentication and secure password handling.
+- **Validation:** Type-safe schema validation using **Zod**.
+- **Message Broker & Caching:** Integrated with **RabbitMQ** for event-driven processing and **Redis** for high-performance caching.
+- **Database:** Relational data management using **PostgreSQL** and **TypeORM**.
+- **Logging:** Advanced, structured logging mechanism configured with **Winston**.
+- **API Documentation:** Auto-generated interactive API documentation via **Swagger OpenAPI**.
+- **Comprehensive Testing:** Setup for Unit Testing and Integration Testing to ensure software reliability.
+
+---
+## 🧱 Project Architecture
+
+The codebase is organized into distinct layers to maintain high testability and scalability:
+
+```text
+nest-clean-architecture
+|── src
+|   ├── Aplications
+|   │   ├── dto
+|   │   ├── security
+|   │   └── use_case
+|   ├── Commons
+|   │   ├── decorators
+|   │   ├── filters
+|   │   ├── helpers
+|   │   └── interface
+|   ├── Domains
+|   │   ├── entities
+|   │   └── repositories
+|   ├── Infrastructures
+|   │   ├── entities
+|   │   ├── http
+|   │   │   └── middlewares
+|   │   ├── modules
+|   │   ├── repositories
+|   │   └── security
+|   ├── Interfaces
+|   │   ├── guards
+|   │   ├── http
+|   │   │   └── controllers
+|   │   ├── pipes
+|   │   └── validations
+|── test
+```
+---
+### 📁 Folder Explanations:
+
+* **`src/Aplications/` (Application Layer):** Contains the core application logic. It orchestrates the flow of data to and from the entities (Domain) and directs those entities to use their critical business rules to achieve the goals of the use case.
+* `dto/`: Data Transfer Objects for defining input/output structures.
+* `security/`: Contracts/Interfaces for security mechanisms (e.g., Token Managers, Password Hashers).
+* `use_case/`: The actual business logic orchestrators.
+
+
+* **`src/Commons/` (Shared/Cross-cutting Concerns):** Reusable code that doesn't belong to a specific layer but is used across the application.
+* `decorators/`: Custom NestJS decorators.
+* `filters/`: Global exception filters (error handling).
+* `helpers/`: Utility and helper functions.
+* `interface/`: General types and shared interfaces.
+
+
+* **`src/Domains/` (Domain Layer):** The innermost layer containing pure enterprise business rules. It has absolutely no dependencies on external frameworks or databases.
+* `entities/`: Pure business models and domain logic.
+* `repositories/`: Abstract repository interfaces (contracts) that the Infrastructure layer must implement.
+
+
+* **`src/Infrastructures/` (Infrastructure Layer):** The outermost layer containing external implementations, database configurations, and framework-specific code.
+* `entities/`: TypeORM/Database-specific entity schemas.
+* `http/middlewares/`: Express/NestJS middleware functions.
+* `modules/`: NestJS Dependency Injection modules.
+* `repositories/`: Concrete implementations of the Domain repository interfaces using TypeORM.
+* `security/`: Concrete implementations of security contracts (e.g., Bcrypt, JwtService).
+
+
+* **`src/Interfaces/` (Presentation/Interface Layer):** Handles the delivery mechanism (HTTP requests/responses).
+* `guards/`: NestJS Auth/Role Guards to protect routes.
+* `http/controllers/`: Route handlers mapping HTTP endpoints to application Use Cases.
+* `pipes/`: Data transformation and structural validation pipes.
+* `validations/`: Zod validation schemas to ensure incoming request data is correct.
+
+
+* **`test/`:** Contains unit and integration testing setups to ensure code reliability.
+
+---
+## 🛠 Tech Stack
+
+* **Framework:** [NestJS](https://nestjs.com/)
+* **Language:** [TypeScript](https://www.typescriptlang.org/)
+* **Database & ORM:** [PostgreSQL](https://www.postgresql.org/), [TypeORM](https://typeorm.io/)
+* **Caching & Message Broker:** [Redis](https://redis.io/), [RabbitMQ](https://www.rabbitmq.com/)
+* **Validation:** [Zod](https://zod.dev/)
+* **Security:** JWT (JSON Web Tokens)
+* **Logging:** [Winston](https://github.com/winstonjs/winston)
+* **Documentation:** Swagger OpenAPI
+* **Linting:** ESLint
+
+---
+
+## ⚙️ Environment Variables
+
+To run this project, add the following environment variables to a `.env` file at the root of the project:
+
+```env
+# Server Configuration
+PORT=3000
+
+# Authentication (JWT)
+JWT_SECRET=
+JWT_EXPIRES_IN=
+REFRESH_TOKEN_SECRET=
+REFRESH_TOKEN_EXPIRES_IN=
+
+# Database (PostgreSQL)
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# RabbitMQ
+RABBITMQ_URL=amqp://localhost:5672
+
+```
+
+---
+
+## 📚 API Documentation
+
+Once the application is running, you can access the Swagger OpenAPI documentation at:
+
+```text
+http://localhost:<PORT>/api-docs
+
+```
+
+*(Replace `<PORT>` with the port defined in your `.env` file, default is `3000`)*
 
 ## Project setup
-
 ```bash
 $ npm install
 ```
-
 ## Compile and run the project
 
 ```bash
